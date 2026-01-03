@@ -1,0 +1,489 @@
+
+
+
+
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Register - Voting App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- OLD CSS (Backgrounds, Containers, Inputs) --- */
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            display: flex; justify-content: center; align-items: center; 
+            min-height: 100vh; padding: 20px; margin: 0;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); 
+        }
+
+        .container { 
+            background: #ffffff; padding: 45px; border-radius: 15px; 
+            width: 600px; box-shadow: 0 20px 50px rgba(0,0,0,0.2); 
+            border-top: 6px solid #28a745;
+        }
+
+        h2 { text-align: center; color: #2d3436; margin-bottom: 30px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+
+        input, textarea, select { 
+            width: 100%; margin: 8px 0 20px 0; padding: 14px 18px; 
+            box-sizing: border-box; border: 2px solid #e1e1e1; border-radius: 10px;
+            font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 400; color: #333;
+            transition: all 0.3s ease; background-color: #fcfcfc;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #28a745; background-color: #fff; outline: none;
+            box-shadow: 0 0 0 4px rgba(40, 167, 69, 0.1); transform: translateY(-2px);
+        }
+
+        label { font-weight: 500; color: #2d3436; font-size: 0.95em; display: block; margin-bottom: 2px; margin-top: 10px; }
+        textarea { resize: vertical; min-height: 80px; }
+
+        /* --- NEW CSS FOR EYE BUTTON --- */
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+        }
+        .toggle-password {
+            position: absolute;
+            right: 18px;
+            top: 26px; /* Align vertically */
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #718096;
+            z-index: 10;
+        }
+        .toggle-password:hover { color: #28a745; }
+
+        button { 
+            background: linear-gradient(to right, #11998e, #38ef7d); color: white; border: none; 
+            cursor: pointer; display: block; width: 50%; margin: 30px auto 10px auto; padding: 16px;
+            border-radius: 50px; font-size: 16px; font-weight: 600; font-family: 'Poppins', sans-serif;
+            text-transform: uppercase; letter-spacing: 1.5px; box-shadow: 0 10px 20px rgba(56, 239, 125, 0.3);
+            transition: all 0.3s ease;
+        }
+        button:hover { transform: translateY(-3px); box-shadow: 0 15px 25px rgba(56, 239, 125, 0.5); }
+
+        .note { font-size: 0.85em; color: #555; background: #fff8e1; padding: 12px; border-radius: 8px; border-left: 4px solid #ffc107; margin-bottom: 20px; line-height: 1.4; }
+        
+        /* Flash Message hidden by default (Handled by JS Popups now) but kept for structure */
+        .error-msg-container { display: none; } 
+
+        hr { border: 0; height: 1px; background: #e1e1e1; margin: 30px 0; }
+        a { color: #11998e; text-decoration: none; font-weight: 600; transition: color 0.2s; }
+        a:hover { color: #38ef7d; text-decoration: underline; }
+
+        @media (max-width: 650px) { .container { width: 90%; padding: 20px; } button { width: 100%; } }
+
+        /* ========================================= */
+        /* NEW POP-UP MODAL CSS                     */
+        /* ========================================= */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(5px);
+            z-index: 1000; visibility: hidden; opacity: 0; transition: all 0.3s ease;
+        }
+
+        .modal-box {
+            position: fixed; left: 50%; transform: translate(-50%, -50%); width: 340px;
+            background: white; padding: 35px; border-radius: 20px; text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3); z-index: 1001;
+            top: -300px; transition: top 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .modal-overlay.active { visibility: visible; opacity: 1; }
+        .modal-box.active { top: 50%; }
+
+        .icon-circle {
+            width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 35px; margin: 0 auto 20px auto; color: white; box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .icon-success { background: #28a745; }
+        .icon-error { background: #e74c3c; }
+
+        .modal-box h3 { color: #333; margin: 0 0 10px 0; font-size: 22px; font-weight: 600; }
+        .modal-box p { color: #666; margin-bottom: 25px; font-size: 15px; line-height: 1.5; }
+
+        /* Modal Buttons */
+        .btn-modal {
+            display: inline-block; width: 100%; padding: 12px 0; border-radius: 50px; text-decoration: none;
+            color: white; font-weight: 600; margin-top: 5px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        .btn-success { background: linear-gradient(to right, #11998e, #38ef7d); }
+        .btn-error { background: linear-gradient(to right, #cb2d3e, #ef473a); }
+        .btn-modal:hover { transform: translateY(-2px); }
+
+        .close-icon { position: absolute; top: 15px; right: 20px; font-size: 25px; color: #aaa; cursor: pointer; }
+        .close-icon:hover { color: #333; }
+
+    </style>
+</head>
+<body>
+
+    <div class="modal-overlay" id="overlaySuccess"></div>
+    <div class="modal-box" id="modalSuccess">
+        <span class="close-icon" onclick="closePopups()">×</span>
+        <div class="icon-circle icon-success">✓</div>
+        <h3>Success!</h3>
+        <p>Your account successfully created.</p>
+        <a href="/login" class="btn-modal btn-success">Back to Login</a>
+    </div>
+
+    <div class="modal-overlay" id="overlayError"></div>
+    <div class="modal-box" id="modalError">
+        <div class="icon-circle icon-error">⚠️</div>
+        <h3>Alert</h3>
+        <p>Your account already exists.</p>
+        <a href="/login" class="btn-modal btn-error">Back to Login</a>
+    </div>
+
+    <div class="container">
+        <h2>Voter Registration</h2>
+        
+        <div id="flash-data" style="display:none;">
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}{{ messages[0] }}{% endif %}
+            {% endwith %}
+        </div>
+
+        <form method="POST" id="regForm">
+            <label>Name</label>
+            <input type="text" name="name" placeholder="Enter First Name" required>
+            <input type="text" name="surname" placeholder="Enter Surname" required>
+            
+            <label>Date of Birth:</label>
+            <input type="date" name="dob" id="dobInput" required onchange="calculateAge()">
+            
+            <label>Age (Auto-Calculated):</label>
+            <input type="number" name="age" id="ageInput" placeholder="Age will appear here automatically" readonly required style="background-color: #f2f2f2; color: #666; cursor: not-allowed;">
+            
+            <label>Address</label>
+            <textarea name="address" placeholder="Enter Full Permanent Address" required></textarea>
+            
+            <hr>
+            
+            <label>Security Credentials</label>
+            <p class="note"><strong>Requirement:</strong> Password must contain 1 Uppercase, 1 Number, and 1 Special Char (@$!%*?&)</p>
+            
+            <input type="text" name="voter_id" placeholder="Create Unique Voter ID" required>
+            
+            <div class="password-wrapper">
+                <input type="password" name="password" id="regPass" placeholder="Create Strong Password" required>
+                <span class="toggle-password" onclick="toggleRegPassword()">👁️</span>
+            </div>
+            
+            <button type="submit">Create Account</button>
+        </form>
+        <p style="text-align: center; margin-top: 25px; color: #666;">Already have an account? <a href="/login">Back to Login</a></p>
+    </div>
+
+    <script>
+        // --- 1. Auto Age Calculation Logic ---
+        function calculateAge() {
+            const dobValue = document.getElementById('dobInput').value;
+            if(dobValue) {
+                const dob = new Date(dobValue);
+                const today = new Date();
+                let age = today.getFullYear() - dob.getFullYear();
+                const monthDiff = today.getMonth() - dob.getMonth();
+                if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) { age--; }
+                document.getElementById('ageInput').value = age;
+            }
+        }
+
+        // --- 2. Password Toggle Logic (Eye Button) ---
+        function toggleRegPassword() {
+            const passwordField = document.getElementById("regPass");
+            const toggleIcon = document.querySelector(".toggle-password");
+            if (passwordField.type === "password") {
+                passwordField.type = "text";
+                toggleIcon.textContent = "🙈"; 
+            } else {
+                passwordField.type = "password";
+                toggleIcon.textContent = "👁️"; 
+            }
+        }
+
+        // --- 3. Smart Popup Logic (Server-Side Trigger) ---
+        window.onload = function() {
+            // Server se message read karo
+            var msg = document.getElementById('flash-data').innerText.trim();
+            
+            if (msg.includes("already exists")) {
+                // Agar account pehle se hai -> Show Error Modal
+                document.getElementById('overlayError').classList.add('active');
+                document.getElementById('modalError').classList.add('active');
+            } 
+            else if (msg.includes("successfully")) {
+                // Agar successfully ban gaya -> Show Success Modal
+                document.getElementById('overlaySuccess').classList.add('active');
+                document.getElementById('modalSuccess').classList.add('active');
+            }
+        };
+
+        function closePopups() {
+            document.getElementById('overlaySuccess').classList.remove('active');
+            document.getElementById('modalSuccess').classList.remove('active');
+            document.getElementById('overlayError').classList.remove('active');
+            document.getElementById('modalError').classList.remove('active');
+        }
+    </script>
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - Voting App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- OLD CSS (Backgrounds, Containers, Inputs) --- */
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            display: flex; justify-content: center; align-items: center; 
+            min-height: 100vh; padding: 20px; margin: 0;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); 
+        }
+
+        .container { 
+            background: #ffffff; padding: 45px; border-radius: 15px; 
+            width: 600px; box-shadow: 0 20px 50px rgba(0,0,0,0.2); 
+            border-top: 6px solid #28a745;
+        }
+
+        h2 { text-align: center; color: #2d3436; margin-bottom: 30px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+
+        input, textarea, select { 
+            width: 100%; margin: 8px 0 20px 0; padding: 14px 18px; 
+            box-sizing: border-box; border: 2px solid #e1e1e1; border-radius: 10px;
+            font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 400; color: #333;
+            transition: all 0.3s ease; background-color: #fcfcfc;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #28a745; background-color: #fff; outline: none;
+            box-shadow: 0 0 0 4px rgba(40, 167, 69, 0.1); transform: translateY(-2px);
+        }
+
+        label { font-weight: 500; color: #2d3436; font-size: 0.95em; display: block; margin-bottom: 2px; margin-top: 10px; }
+        textarea { resize: vertical; min-height: 80px; }
+
+        /* --- NEW CSS FOR EYE BUTTON --- */
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+        }
+        .toggle-password {
+            position: absolute;
+            right: 18px;
+            top: 26px; /* Align vertically */
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #718096;
+            z-index: 10;
+        }
+        .toggle-password:hover { color: #28a745; }
+
+        button { 
+            background: linear-gradient(to right, #11998e, #38ef7d); color: white; border: none; 
+            cursor: pointer; display: block; width: 50%; margin: 30px auto 10px auto; padding: 16px;
+            border-radius: 50px; font-size: 16px; font-weight: 600; font-family: 'Poppins', sans-serif;
+            text-transform: uppercase; letter-spacing: 1.5px; box-shadow: 0 10px 20px rgba(56, 239, 125, 0.3);
+            transition: all 0.3s ease;
+        }
+        button:hover { transform: translateY(-3px); box-shadow: 0 15px 25px rgba(56, 239, 125, 0.5); }
+
+        .note { font-size: 0.85em; color: #555; background: #fff8e1; padding: 12px; border-radius: 8px; border-left: 4px solid #ffc107; margin-bottom: 20px; line-height: 1.4; }
+        
+        /* Flash Message hidden by default (Handled by JS Popups now) but kept for structure */
+        .error-msg-container { display: none; } 
+
+        hr { border: 0; height: 1px; background: #e1e1e1; margin: 30px 0; }
+        a { color: #11998e; text-decoration: none; font-weight: 600; transition: color 0.2s; }
+        a:hover { color: #38ef7d; text-decoration: underline; }
+
+        @media (max-width: 650px) { .container { width: 90%; padding: 20px; } button { width: 100%; } }
+
+        /* ========================================= */
+        /* NEW POP-UP MODAL CSS                     */
+        /* ========================================= */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(5px);
+            z-index: 1000; visibility: hidden; opacity: 0; transition: all 0.3s ease;
+        }
+
+        .modal-box {
+            position: fixed; left: 50%; transform: translate(-50%, -50%); width: 340px;
+            background: white; padding: 35px; border-radius: 20px; text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3); z-index: 1001;
+            top: -300px; transition: top 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .modal-overlay.active { visibility: visible; opacity: 1; }
+        .modal-box.active { top: 50%; }
+
+        .icon-circle {
+            width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 35px; margin: 0 auto 20px auto; color: white; box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .icon-success { background: #28a745; }
+        .icon-error { background: #e74c3c; }
+
+        .modal-box h3 { color: #333; margin: 0 0 10px 0; font-size: 22px; font-weight: 600; }
+        .modal-box p { color: #666; margin-bottom: 25px; font-size: 15px; line-height: 1.5; }
+
+        /* Modal Buttons */
+        .btn-modal {
+            display: inline-block; width: 100%; padding: 12px 0; border-radius: 50px; text-decoration: none;
+            color: white; font-weight: 600; margin-top: 5px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        .btn-success { background: linear-gradient(to right, #11998e, #38ef7d); }
+        .btn-error { background: linear-gradient(to right, #cb2d3e, #ef473a); }
+        .btn-modal:hover { transform: translateY(-2px); }
+
+        .close-icon { position: absolute; top: 15px; right: 20px; font-size: 25px; color: #aaa; cursor: pointer; }
+        .close-icon:hover { color: #333; }
+        
+        /* --- NEW MEDIA QUERIES ADDED BELOW --- */
+        
+        /* 1. Phone aur Tablet (Screen size <= 1024px) */
+        @media (max-width: 1024px) {
+            .container {
+                width: auto; /* Fixed width hata kar auto kiya */
+                margin-left: 10%;
+                margin-right: 10%;
+            }
+        }
+
+        /* 2. Laptop aur Desktop (Screen size > 1024px) */
+        @media (min-width: 1025px) {
+            .container {
+                width: 600px; /* Laptop par fixed width maintain rahe */
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="modal-overlay" id="overlaySuccess"></div>
+    <div class="modal-box" id="modalSuccess">
+        <span class="close-icon" onclick="closePopups()">×</span>
+        <div class="icon-circle icon-success">✓</div>
+        <h3>Success!</h3>
+        <p>Your account successfully created.</p>
+        <a href="/login" class="btn-modal btn-success">Back to Login</a>
+    </div>
+
+    <div class="modal-overlay" id="overlayError"></div>
+    <div class="modal-box" id="modalError">
+        <div class="icon-circle icon-error">⚠️</div>
+        <h3>Alert</h3>
+        <p>Your account already exists.</p>
+        <a href="/login" class="btn-modal btn-error">Back to Login</a>
+    </div>
+
+    <div class="container">
+        <h2>Voter Registration</h2>
+        
+        <div id="flash-data" style="display:none;">
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}{{ messages[0] }}{% endif %}
+            {% endwith %}
+        </div>
+
+        <form method="POST" id="regForm">
+            <label>Name</label>
+            <input type="text" name="name" placeholder="Enter First Name" required>
+            <input type="text" name="surname" placeholder="Enter Surname" required>
+            
+            <label>Date of Birth:</label>
+            <input type="date" name="dob" id="dobInput" required onchange="calculateAge()">
+            
+            <label>Age (Auto-Calculated):</label>
+            <input type="number" name="age" id="ageInput" placeholder="Age will appear here automatically" readonly required style="background-color: #f2f2f2; color: #666; cursor: not-allowed;">
+            
+            <label>Address</label>
+            <textarea name="address" placeholder="Enter Full Permanent Address" required></textarea>
+            
+            <hr>
+            
+            <label>Security Credentials</label>
+            <p class="note"><strong>Requirement:</strong> Password must contain 1 Uppercase, 1 Number, and 1 Special Char (@$!%*?&)</p>
+            
+            <input type="text" name="voter_id" placeholder="Create Unique Voter ID" required>
+            
+            <div class="password-wrapper">
+                <input type="password" name="password" id="regPass" placeholder="Create Strong Password" required>
+                <span class="toggle-password" onclick="toggleRegPassword()">👁️</span>
+            </div>
+            
+            <button type="submit">Create Account</button>
+        </form>
+        <p style="text-align: center; margin-top: 25px; color: #666;">Already have an account? <a href="/login">Back to Login</a></p>
+    </div>
+
+    <script>
+        // --- 1. Auto Age Calculation Logic ---
+        function calculateAge() {
+            const dobValue = document.getElementById('dobInput').value;
+            if(dobValue) {
+                const dob = new Date(dobValue);
+                const today = new Date();
+                let age = today.getFullYear() - dob.getFullYear();
+                const monthDiff = today.getMonth() - dob.getMonth();
+                if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) { age--; }
+                document.getElementById('ageInput').value = age;
+            }
+        }
+
+        // --- 2. Password Toggle Logic (Eye Button) ---
+        function toggleRegPassword() {
+            const passwordField = document.getElementById("regPass");
+            const toggleIcon = document.querySelector(".toggle-password");
+            if (passwordField.type === "password") {
+                passwordField.type = "text";
+                toggleIcon.textContent = "🙈"; 
+            } else {
+                passwordField.type = "password";
+                toggleIcon.textContent = "👁️"; 
+            }
+        }
+
+        // --- 3. Smart Popup Logic (Server-Side Trigger) ---
+        window.onload = function() {
+            // Server se message read karo
+            var msg = document.getElementById('flash-data').innerText.trim();
+            
+            if (msg.includes("already exists")) {
+                // Agar account pehle se hai -> Show Error Modal
+                document.getElementById('overlayError').classList.add('active');
+                document.getElementById('modalError').classList.add('active');
+            } 
+            else if (msg.includes("successfully")) {
+                // Agar successfully ban gaya -> Show Success Modal
+                document.getElementById('overlaySuccess').classList.add('active');
+                document.getElementById('modalSuccess').classList.add('active');
+            }
+        };
+
+        function closePopups() {
+            document.getElementById('overlaySuccess').classList.remove('active');
+            document.getElementById('modalSuccess').classList.remove('active');
+            document.getElementById('overlayError').classList.remove('active');
+            document.getElementById('modalError').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
